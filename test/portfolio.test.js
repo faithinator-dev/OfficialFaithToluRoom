@@ -20,6 +20,7 @@ test('homepage renders the portfolio', async () => {
     const html = await response.text();
     assert.match(html, /Faith/);
     assert.match(html, /engineering journal/i);
+    assert.match(html, /https:\/\/x\.com\/Faithinato38775/);
   });
 });
 
