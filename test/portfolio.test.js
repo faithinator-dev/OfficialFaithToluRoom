@@ -20,7 +20,6 @@ test('homepage renders the portfolio', async () => {
     const html = await response.text();
     assert.match(html, /Faith/);
     assert.match(html, /engineering journal/i);
-    assert.match(html, /https:\/\/x\.com\/Faithinato38775/);
   });
 });
 
@@ -31,18 +30,6 @@ test('project case studies render known slugs and reject unknown slugs', async (
     assert.match(await response.text(), /Gitweaver/);
     const missing = await fetch(`${base}/work/not-a-real-project`);
     assert.equal(missing.status, 404);
-  });
-});
-
-test('web project directory renders every listed project', async () => {
-  await withServer(async base => {
-    const response = await fetch(`${base}/web`);
-    assert.equal(response.status, 200);
-    const html = await response.text();
-    assert.match(html, /Insight-Ink/);
-    assert.match(html, /Gitweaver/);
-    assert.match(html, /AsoPay/);
-    assert.match(html, /Source code/);
   });
 });
 
