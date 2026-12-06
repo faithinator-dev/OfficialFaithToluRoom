@@ -4,6 +4,7 @@ const router = express.Router();
 const caseStudies = require('../data/case-studies.json');
 const mobileProjects = require('../data/mobile-projects.json');
 const journalArticles = require('../data/journal.json');
+const publicArticles = journalArticles.filter(article => article.published !== false);
 
 router.get('/work/:slug', (req, res) => {
   const project = caseStudies.find(item => item.slug === req.params.slug);
@@ -27,12 +28,12 @@ router.get('/journal', (req, res) => {
   res.render('journal', {
     title: 'Engineering journal — Faith Toluwanimi',
     description: 'Notes on backend engineering, product decisions and learning through building.',
-    articles: journalArticles
+    articles: publicArticles
   });
 });
 
 router.get('/journal/:slug', (req, res) => {
-  const article = journalArticles.find(item => item.slug === req.params.slug);
+  const article = publicArticles.find(item => item.slug === req.params.slug);
   if (!article) return res.status(404).render('not-found', { title: 'Article not found', description: 'The requested article could not be found.' });
   res.render('article', {
     title: `${article.title} — Engineering journal`,
