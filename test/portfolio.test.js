@@ -70,3 +70,13 @@ test('projects API returns a JSON array', async () => {
     assert.ok(projects.some(project => project.id === 'asopay'));
   });
 });
+
+test('journal admin route is private and not indexed', async () => {
+  await withServer(async base => {
+    const response = await fetch(`${base}/admin`);
+    assert.ok(response.status === 200 || response.status === 503);
+    const html = await response.text();
+    assert.match(html, /noindex,nofollow/);
+    assert.match(html, /journal admin/i);
+  });
+});
