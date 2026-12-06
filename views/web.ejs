@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="<%= description %>">
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:description" content="<%= description %>">
+  <title><%= title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/portfolio.css">
+  <link rel="stylesheet" href="/css/premium-polish.css">
+  <link rel="stylesheet" href="/css/reference-design-system.css">
+  <link rel="stylesheet" href="/css/portfolio-theme.css">
+  <script src="/js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header page-site-header"><div class="header-inner">
+    <a class="wordmark" href="/"><span class="wordmark-mark">F</span><span>faith<span class="wordmark-dot">.</span></span></a>
+    <nav class="primary-nav page-nav" aria-label="Page navigation"><a href="/">Home</a><a href="/mobile">Mobile</a><a href="/journal">Journal</a><a href="/#contact">Contact</a></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme">◐ Dark</button>
+  </div></header>
+  <main id="content" class="page-width detail-page">
+    <a class="back-link" href="/">← Back home</a>
+    <p class="eyebrow"><span class="eyebrow-line"></span> WEB · FULL-STACK · EXPERIMENTS</p>
+    <h1 class="subpage-title">A collection of<br><em>things I've built.</em></h1>
+    <p class="project-directory-intro">A broader look at my web work, from full-stack applications and API-connected products to frontend experiments and learning projects. Project links are shown only when a destination is available.</p>
+    <div class="project-directory-grid">
+    <% projects.forEach((project, index) => {
+      const live = /^https?:\/\//i.test((project.liveLink || '').trim());
+      const code = /^https?:\/\//i.test((project.githubLink || '').trim());
+    %>
+      <article class="directory-card">
+        <span class="directory-meta">WEB PROJECT · <%= String(index + 1).padStart(2, '0') %></span>
+        <h2><%= project.title %></h2>
+        <p><%= project.short_description || project.description || 'A web development project.' %></p>
+        <div class="tag-list"><% (project.categories || []).slice(0, 5).forEach(tag => { %><span><%= tag %></span><% }) %></div>
+        <div class="directory-links">
+          <% if (live) { %><a href="<%= project.liveLink.trim() %>" target="_blank" rel="noopener noreferrer">Live site ↗</a><% } %>
+          <% if (code) { %><a href="<%= project.githubLink.trim() %>" target="_blank" rel="noopener noreferrer">Source code ↗</a><% } %>
+          <% if (!live && !code) { %><span class="unavailable">Links not published</span><% } %>
+        </div>
+      </article>
+    <% }) %>
+    </div>
+    <section class="mobile-note"><p class="section-kicker">ALSO BUILDING FOR MOBILE</p><h2>Beyond the browser.<br><em>Into the pocket.</em></h2><p>I'm learning and building with Flutter. Visit the mobile page for app concepts, prototypes and current progress.</p><a class="inline-link" href="/mobile">Explore mobile projects ↗</a></section>
+  </main>
+  <footer class="site-footer page-width"><a class="wordmark" href="/"><span class="wordmark-mark">F</span><span>faith<span class="wordmark-dot">.</span></span></a><p>Designed & built by Faith Toluwanimi.</p><span>© <%= new Date().getFullYear() %></span><span><a href="https://www.linkedin.com/in/faith-oguntoye-87453238a/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/faithinator-dev" target="_blank" rel="noopener noreferrer">GitHub</a></span></footer>
+</body>
+</html>
