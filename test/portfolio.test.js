@@ -33,6 +33,18 @@ test('project case studies render known slugs and reject unknown slugs', async (
   });
 });
 
+test('web project directory renders every listed project', async () => {
+  await withServer(async base => {
+    const response = await fetch(`${base}/web`);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, /Insight-Ink/);
+    assert.match(html, /Gitweaver/);
+    assert.match(html, /AsoPay/);
+    assert.match(html, /Source code/);
+  });
+});
+
 test('mobile and journal pages render', async () => {
   await withServer(async base => {
     const mobile = await fetch(`${base}/mobile`);
