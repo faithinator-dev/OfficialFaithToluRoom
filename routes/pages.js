@@ -3,6 +3,7 @@ const router = express.Router();
 
 const caseStudies = require('../data/case-studies.json');
 const mobileProjects = require('../data/mobile-projects.json');
+const webProjects = require('../data/projects.json');
 const journalArticles = require('../data/journal.json');
 
 router.get('/work/:slug', (req, res) => {
@@ -12,6 +13,14 @@ router.get('/work/:slug', (req, res) => {
     title: `${project.title} — Faith Toluwanimi`,
     description: project.summary,
     project
+  });
+});
+
+router.get('/web', (req, res) => {
+  res.render('web', {
+    title: 'Web projects — Faith Toluwanimi',
+    description: 'A collection of web applications, experiments and product builds by Faith Toluwanimi.',
+    projects: webProjects
   });
 });
 
