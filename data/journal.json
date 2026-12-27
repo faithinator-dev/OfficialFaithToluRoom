@@ -1,5 +1,41 @@
 [
   {
+    "slug": "redesigning-my-developer-portfolio-around-real-engineering",
+    "title": "Redesigning my developer portfolio around real engineering",
+    "category": "BUILDING IN PUBLIC",
+    "date": "December 28, 2026",
+    "readTime": "4 min read",
+    "excerpt": "I’m reshaping my portfolio into a focused engineering story: the problems I work on, the systems I build, and the decisions behind them.",
+    "intro": "A developer portfolio should do more than list project names and technologies. I want mine to explain how I think, what I have actually built, and why the engineering decisions matter. The new direction is a dark, minimal interface with a clear hierarchy, fast loading, responsive layouts and restrained motion.",
+    "sections": [
+      {
+        "heading": "Lead with identity and current work",
+        "body": "The opening section will make it easy to find my GitHub, LinkedIn, résumé, email and other relevant links. It will introduce my work across web and Flutter development, show what I am building now, and include a GitHub activity view as a supporting signal rather than the main story."
+      },
+      {
+        "heading": "Make each project explain its engineering",
+        "body": "Project entries will use a consistent case-study structure: the problem, what failed or was difficult, the approach I took, and the result. Each card should also make the project's maturity clear, distinguish a working demo from a prototype, and link to the source code and live version only where those links are available."
+      },
+      {
+        "heading": "Show the system, not just the screenshot",
+        "body": "For selected projects, I want interactive demonstrations that let visitors explore important behavior. One planned experiment is a small reliability simulation with visible logs for lock acquisition, heartbeat and execution. It should demonstrate real, understandable behavior—not pretend that a production system is running behind a decorative animation."
+      },
+      {
+        "heading": "ToluTek Hub as a case-study direction",
+        "body": "ToluTek Hub is the main example in this portfolio direction: a proposed multi-tenant business platform where multiple businesses use one shared API, with business_id-based data isolation. The case study will explain the problem of fragmented business websites, the architecture behind the shared platform, and the safeguards required to keep each tenant's data separate. Any dashboard preview or live demo will be labelled according to what is actually implemented."
+      },
+      {
+        "heading": "Keep the experience lightweight",
+        "body": "The visual system will use near-black surfaces, subtle borders, rounded cards, restrained glow effects and a clean sans-serif typeface such as Space Grotesk or Inter. Motion should guide attention, not slow the page down. The layout will be mobile-first, keyboard-accessible and usable with reduced-motion preferences."
+      },
+      {
+        "heading": "What comes next",
+        "body": "The next step is to turn this direction into the actual portfolio: verify project status and links, prepare genuine screenshots or browser previews, write accurate case studies, and test the experience across desktop and mobile. The goal is a portfolio that feels personal and polished while staying honest about what is complete, in progress or still a concept."
+      }
+    ],
+    "takeaway": "Show the problem, the engineering decisions and the verified result. A strong portfolio should make the work understandable—not exaggerate its maturity."
+  },
+  {
     "slug": "designing-rest-apis-around-resources",
     "title": "Designing REST APIs around resources, not screens",
     "category": "BACKEND ENGINEERING",
