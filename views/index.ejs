@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070709">
+  <meta name="theme-color" content="#090a0c">
   <meta name="description" content="<%= description %>">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:title" content="<%= title %>">
   <meta property="og:description" content="<%= description %>">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://coft-teal.vercel.app/src/assets/images/case_gitweaver_studio_1798600291377.jpg">
+  <meta property="og:image:alt" content="Faith Toluwanimi portfolio showcase preview">
   <link rel="canonical" href="https://coft-teal.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://coft-teal.vercel.app/src/assets/images/case_gitweaver_studio_1798600291377.jpg">
   <meta property="og:site_name" content="Faith Toluwanimi">
   <title><%= title %></title>
   <script>
@@ -43,7 +47,7 @@
   <div id="stageShell" class="stage-shell">
     <!-- Ambient tinted backdrop for Index List view -->
     <div class="ambient-backdrop" aria-hidden="true">
-      <img id="ambientBackdropImg" class="ambient-backdrop-img" src="/src/assets/images/case_gitweaver_studio_1798600291377.jpg" alt="" referrerpolicy="no-referrer">
+      <img id="ambientBackdropImg" class="ambient-backdrop-img is-visible" src="/src/assets/images/case_gitweaver_studio_1798600291377.jpg" width="1280" height="800" alt="" referrerpolicy="no-referrer">
       <div class="ambient-backdrop-scrim"></div>
     </div>
 
@@ -69,7 +73,7 @@
           <div>
             <span class="ongoing-count tabular"><%= caseStudyCount %></span>
             <span class="card-meta-label">Case studies</span>
-            <span class="card-meta-value">4-week delivery</span>
+            <span class="card-meta-value tabular">4-week delivery</span>
           </div>
           <div>
             <span class="card-meta-label">Inquiries</span>
@@ -99,22 +103,34 @@
         <div id="filmstripTrack" class="filmstrip-track" tabindex="0" aria-label="Scrollable project filmstrip">
           <article class="strip-card is-active" data-slug="gitweaver">
             <a class="strip-thumb" href="/work/gitweaver">
-              <img src="/src/assets/images/case_gitweaver_studio_1798600291377.jpg" alt="Gitweaver case study" referrerpolicy="no-referrer">
+              <img src="/src/assets/images/case_gitweaver_studio_1798600291377.jpg" width="1280" height="800" alt="Gitweaver case study" referrerpolicy="no-referrer">
+            </a>
+          </article>
+          <article class="strip-card" data-slug="pulse-terminal">
+            <a class="strip-thumb" href="https://pulse-terminal-khaki.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <div class="strip-art">
+                <span class="strip-art-num">02 · LIVE VIEW</span>
+                <span class="strip-art-title">Pulse Terminal</span>
+                <span class="strip-art-stack">TypeScript · Markets Interface</span>
+              </div>
+            </a>
+          </article>
+          <article class="strip-card" data-slug="stickgen">
+            <a class="strip-thumb" href="https://stickgen.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <div class="strip-art">
+                <span class="strip-art-num">03 · LIVE VIEW</span>
+                <span class="strip-art-title">StickGen</span>
+                <span class="strip-art-stack">JavaScript · Creative Studio</span>
+              </div>
             </a>
           </article>
           <article class="strip-card" data-slug="asopay">
             <a class="strip-thumb" href="/work/asopay">
-              <img src="/src/assets/images/case_asopay_fintech_1798600293479.jpg" alt="AsoPay case study" referrerpolicy="no-referrer">
-            </a>
-          </article>
-          <article class="strip-card" data-slug="wa-store">
-            <a class="strip-thumb" href="/work/wa-store">
-              <img src="/src/assets/images/case_wastore_commerce_1798600292113.jpg" alt="WA-Store case study" referrerpolicy="no-referrer">
-            </a>
-          </article>
-          <article class="strip-card" data-slug="insight-ink">
-            <a class="strip-thumb" href="/work/insight-ink">
-              <img src="/src/assets/images/case_insight_ink_1798600292373.jpg" alt="Insight-Ink case study" referrerpolicy="no-referrer">
+              <div class="strip-art">
+                <span class="strip-art-num">04 · LIVE VIEW</span>
+                <span class="strip-art-title">AsoPay</span>
+                <span class="strip-art-stack">Invoice Workflow · Fintech</span>
+              </div>
             </a>
           </article>
         </div>
@@ -126,23 +142,25 @@
             <span id="activeYear" class="tabular">2025</span>
           </div>
           <div class="strip-active-actions">
+            <button id="inspectActiveBtn" type="button" class="strip-inspect-btn">Full view ↗</button>
             <a id="activeCaseLink" href="/work/gitweaver">Case study ↗</a>
             <a id="activeLiveLink" href="https://gitweaver.onrender.com/" target="_blank" rel="noopener noreferrer">Live ↗</a>
           </div>
         </div>
       </section>
 
-      <!-- Mode 2: Index List View (Activated via Click & Hold control) -->
+      <!-- Mode 2: Index List View -->
       <section class="index-list-view" aria-label="Selected work index list">
         <div id="indexTable" class="index-table" role="list"></div>
       </section>
     </main>
 
-    <!-- Bottom Chrome: Shortcuts, Journal/Social Links, Squash Toggle, Click-and-Hold Ring -->
+    <!-- Bottom Chrome: Shortcuts, Index View Switch, Links, Squash Toggle, Click-and-Hold Ring -->
     <footer class="bottom-chrome">
       <div class="bottom-left">
         <span class="bottom-hint">T · Squash theme · Drag strip</span>
         <div class="bottom-links">
+          <button id="viewModeBtn" type="button" aria-pressed="false">Index view</button>
           <button id="escEffectsBtn" type="button" aria-pressed="true">FX: ON [ESC]</button>
           <a href="/journal">Engineering journal</a>
           <a href="/mobile">Mobile</a>
@@ -158,8 +176,8 @@
           <span class="squash-label">Dark</span>
         </button>
 
-        <button id="holdModeBtn" type="button" class="hold-control" aria-pressed="false" aria-label="Click and hold to switch between filmstrip and index view">
-          <span id="holdModeLabel">Click and hold · Index</span>
+        <button id="holdModeBtn" type="button" class="hold-control" aria-expanded="false" aria-controls="projectStageOverlay" aria-label="Click and hold to open active project in full screen">
+          <span id="holdModeLabel">Hold · Full view</span>
           <span class="hold-circle" aria-hidden="true">
             <svg viewBox="0 0 56 56">
               <circle class="hold-ring-track" cx="28" cy="28" r="26"></circle>
@@ -194,7 +212,7 @@
         <div>
           <span class="ongoing-count tabular"><%= caseStudyCount %></span>
           <span class="card-meta-label">Case studies</span>
-          <span class="card-meta-value">4-week build sprint</span>
+          <span class="card-meta-value tabular">4-week build sprint</span>
         </div>
         <div>
           <span class="card-meta-label">Direct line</span>
@@ -230,7 +248,7 @@
           <span>Lagos · Remote</span>
         </div>
         <div class="sheet-portrait">
-          <img src="/assets/images/IMG_20251008_215743_747.webp" alt="Faith Toluwanimi portrait" referrerpolicy="no-referrer">
+          <img src="/assets/images/IMG_20251008_215743_747.webp" width="960" height="1200" alt="Faith Toluwanimi portrait" referrerpolicy="no-referrer">
         </div>
       </div>
     </div>
@@ -248,7 +266,7 @@
           <button type="button" role="tab" data-lens="brands" aria-selected="false">Direct brands</button>
         </div>
         <p id="sheetLensCopy" class="sheet-prose">Frontend-strong, full-stack capable engineer shipping clean HTML/CSS, fluid Three.js shader transitions, and Node.js/Express systems with clear documentation.</p>
-        <p id="sheetLensMeta" class="card-meta-label">Full-time or contract · Remote worldwide · Replies within 24h</p>
+        <p id="sheetLensMeta" class="card-meta-label tabular">Full-time or contract · Remote worldwide · Replies within 24h</p>
       </div>
 
       <div id="sheetTimelineBlock" class="sheet-block">
@@ -289,18 +307,18 @@
       <div id="sheetContactBlock" class="sheet-block">
         <div class="sheet-section-head">
           <span>Start a conversation</span>
-          <span>24h response</span>
+          <span class="tabular">24h response</span>
         </div>
-        <form id="contactForm" class="sheet-form">
-          <input id="contactName" name="name" type="text" required autocomplete="name" placeholder="Your name" aria-label="Your name">
-          <input id="contactEmail" name="email" type="email" required autocomplete="email" placeholder="Email address" aria-label="Email address">
+        <form id="contactForm" class="sheet-form" novalidate>
+          <input id="contactName" name="name" type="text" autocomplete="name" placeholder="Your name" aria-label="Your name">
+          <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address">
           <select id="inquiryType" name="inquiryType" aria-label="Inquiry type">
             <option value="Full-time engineering role">Full-time engineering role</option>
             <option value="Agency partnership">Agency partnership (Webflow / Three.js FX)</option>
             <option value="Brand website (4-week build)">Brand website (4-week build)</option>
             <option value="General question">General question</option>
           </select>
-          <textarea id="contactMessage" name="message" rows="3" required placeholder="Share your role, agency brief, or 4-week project goal…" aria-label="Message"></textarea>
+          <textarea id="contactMessage" name="message" rows="3" placeholder="Share your role, agency brief, or 4-week project goal…" aria-label="Message"></textarea>
           <button id="submitBtn" type="submit">Send inquiry →</button>
           <p id="formStatus" class="sheet-form-status" role="status" aria-live="polite"></p>
         </form>
@@ -319,6 +337,50 @@
     </div>
   </aside>
 
+  <!-- Full-Screen Dedicated Project Page Overlay (triggered by Click and Hold) -->
+  <section id="projectStageOverlay" class="project-stage-overlay" aria-label="Full-screen project details" aria-hidden="true">
+    <div class="project-stage-visual">
+      <div class="project-stage-topbar">
+        <span id="stageOverlayIndex" class="tabular">01 / 01 · FULL VIEW</span>
+        <div class="project-stage-pager">
+          <button id="stagePrevBtn" type="button" aria-label="Previous project">← Prev</button>
+          <button id="stageNextBtn" type="button" aria-label="Next project">Next →</button>
+        </div>
+      </div>
+      <div id="stageOverlayViewport" class="project-stage-viewport"></div>
+    </div>
+
+    <aside class="project-stage-dossier">
+      <div class="project-stage-dossier-head">
+        <button id="stageCloseBtn" type="button" class="project-stage-back">← Studio [ESC]</button>
+        <button type="button" class="squash-toggle" data-squash-toggle aria-pressed="false" aria-label="Switch theme">
+          <span class="squash-track" aria-hidden="true"><span class="squash-thumb"></span></span>
+          <span class="squash-label">Dark</span>
+        </button>
+      </div>
+
+      <div class="project-stage-body">
+        <p id="stageOverlayBadge" class="subpage-kicker">PROJECT</p>
+        <h2 id="stageOverlayTitle" class="project-stage-title">Project Title</h2>
+        <p id="stageOverlayMeta" class="project-stage-meta tabular">2026 · Shipped</p>
+        <p id="stageOverlayDesc" class="project-stage-desc"></p>
+
+        <div id="stageOverlayCaseSections" class="project-stage-sections"></div>
+
+        <div class="project-stage-stack-block">
+          <span class="subpage-kicker">Stack &amp; architecture</span>
+          <div id="stageOverlayStack" class="project-stage-stack"></div>
+        </div>
+      </div>
+
+      <div class="project-stage-actions">
+        <a id="stageOverlayLive" class="editorial-btn" href="#" target="_blank" rel="noopener noreferrer">Open live site ↗</a>
+        <a id="stageOverlayCase" class="editorial-link" href="#">Full case study →</a>
+        <a id="stageOverlayRepo" class="editorial-link" href="#" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a>
+      </div>
+    </aside>
+  </section>
+
   <!-- Discreet Portfolio Assistant Drawer (connected to /api/chat) -->
   <section id="assistantPanel" class="assistant-panel" aria-label="Faith's portfolio assistant" aria-hidden="true">
     <header class="assistant-header">
@@ -332,10 +394,10 @@
       <div class="chat-msg ai">Ask about Faith’s Webflow systems, Three.js shader transitions, lightweight HTML/CSS craft, or 4-week build schedule.</div>
     </div>
     <div class="assistant-suggestions">
-      <button type="button">What projects has Faith built?</button>
-      <button type="button">How does the 4-week build work?</button>
+      <button type="button">Projects built</button>
+      <button type="button">4-week sprint</button>
     </div>
-    <form id="chatForm" class="assistant-form">
+    <form id="chatForm" class="assistant-form" novalidate>
       <input id="aiInput" type="text" placeholder="Ask a question…" autocomplete="off" aria-label="Ask the assistant">
       <button type="submit" aria-label="Send message">↑</button>
     </form>

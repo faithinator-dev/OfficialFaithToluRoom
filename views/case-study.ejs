@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070709">
+  <meta name="theme-color" content="#090a0c">
   <meta name="description" content="<%= description %>">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:title" content="<%= title %>">
   <meta property="og:description" content="<%= description %>">
   <meta property="og:type" content="article">
+  <meta property="og:image" content="<%= heroImage ? ('https://coft-teal.vercel.app' + heroImage) : 'https://coft-teal.vercel.app/src/assets/images/case_gitweaver_studio_1798600291377.jpg' %>">
+  <meta property="og:image:alt" content="<%= project.title %> case study preview">
   <link rel="canonical" href="https://coft-teal.vercel.app/work/<%= project.slug %>">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="<%= heroImage ? ('https://coft-teal.vercel.app' + heroImage) : 'https://coft-teal.vercel.app/src/assets/images/case_gitweaver_studio_1798600291377.jpg' %>">
   <title><%= title %></title>
   <script>
     (function () {
@@ -62,7 +66,7 @@
         <p class="subpage-kicker"><%= project.eyebrow %></p>
         <h1 class="subpage-h1"><%= project.title %></h1>
         <p class="subpage-lead"><%= project.summary %></p>
-        <p class="subpage-kicker"><%= project.status %> · <%= project.role %></p>
+        <p class="subpage-kicker tabular"><%= project.status %> · <%= project.role %></p>
         <div class="case-actions">
           <% if (project.live) { %>
             <a class="editorial-btn" href="<%= project.live %>" target="_blank" rel="noopener noreferrer">Visit live project ↗</a>
@@ -73,41 +77,68 @@
         </div>
       </div>
 
-      <% if (heroImage) { %>
-        <div class="case-media">
-          <img src="<%= heroImage %>" alt="<%= project.title %> editorial showcase" referrerpolicy="no-referrer">
-        </div>
-      <% } %>
+      <div class="case-media">
+        <% if (liveEmbedUrl) { %>
+          <div class="live-frame-stage" inert aria-hidden="true">
+            <div class="live-frame-skeleton">
+              <div class="live-frame-skeleton-top">
+                <span>LIVE APPLICATION PREVIEW</span>
+                <span>STATIC VIEW</span>
+              </div>
+              <div class="live-frame-skeleton-title"><%= project.title %></div>
+              <div class="live-frame-skeleton-sub"><%= project.stack.slice(0, 3).join(' · ') %></div>
+            </div>
+            <iframe
+              class="live-frame-embed"
+              src="<%= liveEmbedUrl %>"
+              title="<%= project.title %> live preview"
+              loading="eager"
+              scrolling="no"
+              tabindex="-1"
+              sandbox="allow-scripts allow-same-origin"
+              referrerpolicy="no-referrer"
+            ></iframe>
+          </div>
+        <% } else if (heroImage) { %>
+          <img src="<%= heroImage %>" width="1280" height="800" alt="<%= project.title %> editorial showcase" referrerpolicy="no-referrer">
+        <% } else { %>
+          <div class="strip-art">
+            <span class="strip-art-num"><%= project.eyebrow %></span>
+            <span class="strip-art-title"><%= project.title %></span>
+            <span class="strip-art-stack"><%= project.stack.join(' · ') %></span>
+          </div>
+        <% } %>
+      </div>
     </div>
 
     <div class="case-body-grid">
       <article class="case-prose">
         <section>
-          <p class="subpage-kicker">01 · The problem</p>
+          <p class="subpage-kicker tabular">01 · The problem</p>
           <h2>What needed solving</h2>
           <p><%= project.problem %></p>
         </section>
         <section>
-          <p class="subpage-kicker">02 · The approach</p>
+          <p class="subpage-kicker tabular">02 · The approach</p>
           <h2>How I approached it</h2>
           <p><%= project.approach %></p>
         </section>
         <section>
-          <p class="subpage-kicker">03 · Architecture</p>
+          <p class="subpage-kicker tabular">03 · Architecture</p>
           <h2>How the pieces fit</h2>
           <ul>
             <% project.architecture.forEach(item => { %><li><%= item %></li><% }) %>
           </ul>
         </section>
         <section>
-          <p class="subpage-kicker">04 · Decisions</p>
+          <p class="subpage-kicker tabular">04 · Decisions</p>
           <h2>Important engineering decisions</h2>
           <ul>
             <% project.decisions.forEach(item => { %><li><%= item %></li><% }) %>
           </ul>
         </section>
         <section>
-          <p class="subpage-kicker">05 · Reflection</p>
+          <p class="subpage-kicker tabular">05 · Reflection</p>
           <h2>What I learned</h2>
           <p><%= project.learning %></p>
         </section>
@@ -124,7 +155,7 @@
 
   <footer class="subpage-footer">
     <a class="subpage-brand" href="/">Faith Toluwanimi</a>
-    <span>© <%= new Date().getFullYear() %> Faith Toluwanimi · Lagos &amp; Remote</span>
+    <span class="tabular">© <%= new Date().getFullYear() %> Faith Toluwanimi · Lagos &amp; Remote</span>
     <a href="#content">Back to top ↑</a>
   </footer>
 </body>

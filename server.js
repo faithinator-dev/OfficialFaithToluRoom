@@ -36,7 +36,10 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'API endpoint not found.' }));
-app.use((req, res) => res.status(404).send('Page not found.'));
+app.use((req, res) => res.status(404).render('not-found', {
+  title: 'Page not found — Faith Toluwanimi',
+  description: 'The requested page could not be found. Return to the main portfolio studio.'
+}));
 
 if (require.main === module) {
   app.listen(PORT, '0.0.0.0', () => console.log(`Portfolio running at http://localhost:${PORT}`));

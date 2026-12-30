@@ -7,10 +7,12 @@ const journalArticles = require('../data/journal.json');
 const publicArticles = journalArticles.filter(article => article.published !== false);
 
 const caseStudyImages = {
-  gitweaver: '/src/assets/images/case_gitweaver_studio_1798600291377.jpg',
-  'wa-store': '/src/assets/images/case_wastore_commerce_1798600292113.jpg',
-  'insight-ink': '/src/assets/images/case_insight_ink_1798600292373.jpg',
-  asopay: '/src/assets/images/case_asopay_fintech_1798600293479.jpg'
+  gitweaver: '/src/assets/images/case_gitweaver_studio_1798600291377.jpg'
+};
+
+const frameableCasePreviews = {
+  'insight-ink': 'https://insight-ink-alpha.vercel.app/',
+  asopay: 'https://asopay-ogbomosho.vercel.app/'
 };
 
 router.get('/work/:slug', (req, res) => {
@@ -20,7 +22,8 @@ router.get('/work/:slug', (req, res) => {
     title: `${project.title} — Faith Toluwanimi`,
     description: project.summary,
     project,
-    heroImage: caseStudyImages[project.slug] || ''
+    heroImage: caseStudyImages[project.slug] || '',
+    liveEmbedUrl: frameableCasePreviews[project.slug] || ''
   });
 });
 

@@ -20,4 +20,16 @@ router.get('/projects', (req, res) => {
     });
 });
 
+// GET /api/case-studies
+router.get('/case-studies', (req, res) => {
+    const filePath = path.join(__dirname, '../data/case-studies.json');
+    fs.readFile(filePath, 'utf8', (err, data) => {
+        if (err) {
+            console.error("Failed to read case-studies file:", err);
+            return res.status(500).json({ error: "Could not load case studies data" });
+        }
+        res.status(200).json(JSON.parse(data));
+    });
+});
+
 module.exports = router;

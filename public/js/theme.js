@@ -10,7 +10,7 @@
 
   const updateMetaTheme = theme => {
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#070709' : '#f3f2ee');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#090a0c' : '#f4f5f7');
   };
 
   const syncButtons = theme => {
@@ -32,7 +32,7 @@
       btn.classList.add('is-squashing', isLight ? 'is-squashing-light' : 'is-squashing-dark');
       window.setTimeout(() => {
         btn.classList.remove('is-squashing', 'is-squashing-light', 'is-squashing-dark');
-      }, 520);
+      }, 250);
     });
 
     window.dispatchEvent(new CustomEvent('theme:squash', {

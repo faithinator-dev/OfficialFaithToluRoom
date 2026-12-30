@@ -56,15 +56,17 @@ Guidelines:
 
 // POST /api/chat
 router.post("/chat", async (req, res) => {
-  const { prompt } = req.body;
+  const prompt = (req.body?.prompt || req.body?.message || "").trim();
 
-  if (!prompt) {
-    return res.status(400).json({ error: "Prompt is required." });
+  if (prompt.length < 2) {
+    return res.status(400).json({ error: "Enter a question of at least 2 characters before sending." });
   }
 
   const ai = getAiClient();
   if (!ai) {
-    return res.status(503).json({ error: "AI assistant is not configured." });
+    return res.status(503).json({
+      error: "The live assistant needs a server API key to respond. Browse the project filmstrip or email faithinator.faithanic@gmail.com directly."
+    });
   }
 
   try {
@@ -79,7 +81,9 @@ router.post("/chat", async (req, res) => {
     res.status(200).json({ reply: responseText });
   } catch (error) {
     console.error("Gemini API Error:", error);
-    res.status(500).json({ error: "Failed to connect to the AI assistant." });
+    res.status(500).json({
+      error: "Could not reach the assistant right now. Wait a moment and resend, or email faithinator.faithanic@gmail.com."
+    });
   }
 });
 
