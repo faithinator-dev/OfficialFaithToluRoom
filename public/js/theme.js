@@ -1,23 +1,68 @@
 (() => {
   const root = document.documentElement;
-  const key = 'faith-portfolio-theme';
-  const getPreferred = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  let saved = null;
-  try { saved = localStorage.getItem(key); } catch {}
-  root.dataset.theme = saved === 'dark' || saved === 'light' ? saved : getPreferred();
+  const STORAGE_KEY = 'faith-portfolio-theme';
+  let initial = null;
+  try {
+    initial = localStorage.getItem(STORAGE_KEY);
+  } catch {}
+  // Default to obsidian dark stage unless user explicitly saved light
+  root.dataset.theme = initial === 'light' || initial === 'dark' ? initial : 'dark';
 
-  const updateButton = button => {
-    const dark = root.dataset.theme === 'dark';
-    button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-    button.setAttribute('aria-pressed', String(dark));
-    button.innerHTML = dark ? '<span aria-hidden="true">☼</span> Light' : '<span aria-hidden="true">◐</span> Dark';
+  const updateMetaTheme = theme => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#070709' : '#f3f2ee');
   };
-  document.querySelectorAll('[data-theme-toggle]').forEach(button => {
-    updateButton(button);
-    button.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(key, root.dataset.theme); } catch {}
-      updateButton(button);
+
+  const syncButtons = theme => {
+    const isLight = theme === 'light';
+    document.querySelectorAll('[data-squash-toggle]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(isLight));
+      btn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+      const label = btn.querySelector('.squash-label');
+      if (label) label.textContent = isLight ? 'Light' : 'Dark';
     });
+    updateMetaTheme(theme);
+  };
+
+  const triggerSquash = (nextTheme, originX, originY) => {
+    const isLight = nextTheme === 'light';
+    document.querySelectorAll('[data-squash-toggle]').forEach(btn => {
+      btn.classList.remove('is-squashing', 'is-squashing-light', 'is-squashing-dark');
+      void btn.offsetWidth;
+      btn.classList.add('is-squashing', isLight ? 'is-squashing-light' : 'is-squashing-dark');
+      window.setTimeout(() => {
+        btn.classList.remove('is-squashing', 'is-squashing-light', 'is-squashing-dark');
+      }, 520);
+    });
+
+    window.dispatchEvent(new CustomEvent('theme:squash', {
+      detail: {
+        theme: nextTheme,
+        direction: isLight ? 1 : -1,
+        originX,
+        originY
+      }
+    }));
+  };
+
+  const setTheme = (nextTheme, originX, originY) => {
+    root.dataset.theme = nextTheme;
+    try {
+      localStorage.setItem(STORAGE_KEY, nextTheme);
+    } catch {}
+    syncButtons(nextTheme);
+    triggerSquash(nextTheme, originX, originY);
+  };
+
+  syncButtons(root.dataset.theme);
+
+  document.addEventListener('click', event => {
+    const btn = event.target.closest('[data-squash-toggle]');
+    if (!btn) return;
+    const rect = btn.getBoundingClientRect();
+    const originX = event.clientX || (rect.left + rect.width / 2);
+    const originY = event.clientY || (rect.top + rect.height / 2);
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(next, originX, originY);
   });
 })();
