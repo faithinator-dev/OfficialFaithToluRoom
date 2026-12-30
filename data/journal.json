@@ -1,5 +1,57 @@
 [
   {
+    "slug": "the-portfolio-redesign-full-brief",
+    "title": "The Portfolio Redesign: A Complete Engineering Brief",
+    "category": "BUILDING IN PUBLIC",
+    "date": "December 28, 2026",
+    "readTime": "7 min read",
+    "excerpt": "The complete direction for my next portfolio: a dark, minimal developer experience built around real projects, honest case studies, interactive system demos and the ToluTek Hub story.",
+    "intro": "I am planning a personal developer portfolio that feels like a considered engineering workspace rather than a generic template. The goal is to make it immediately clear who I am, what I build, how I approach problems and where someone can explore the work. This entry records the full design and feature brief that will guide the build.",
+    "sections": [
+      {
+        "heading": "Visual direction and design system",
+        "body": "The visual direction is dark, minimal and modern. Use a true-black or near-black foundation (#000000 and #0a0a0a), clean sans-serif typography such as Space Grotesk or Inter, subtle gray borders, rounded cards and restrained hover glows. Keep the interface fast and mobile-first, with responsive layouts at every breakpoint. Avoid heavy imagery; use real project screenshots, browser-style previews and lightweight visual treatments only when they add useful context. Motion should be purposeful, smooth and subtle rather than decorative."
+      },
+      {
+        "heading": "Header, identity and hero",
+        "body": "Place compact links near the top-left for GitHub, LinkedIn, Resume, Buy me a coffee and Email. The hero should feature my name, Faith Tolu, in large bold type, followed by my location and role line (Ibadan/Ogbomoso | Frontend + Flutter Developer @ SQI) and a short current-work statement: Founder @ ToluTek — building a Business Hub for Ogbomoso. Include a GitHub contributions heatmap for the last year near the top/right on larger screens; it should be a real activity visualization where possible, with a responsive fallback on smaller screens. Keep every link real and verified, and do not invent a résumé or coffee-support URL if one has not been supplied."
+      },
+      {
+        "heading": "Projects: stacked case-study cards",
+        "body": "The projects area should be introduced as Projects (02), with a vertical sequence of numbered cards such as 01 and 02. Each project card needs the project name and type, year, and a concise tagline that states the problem it addresses. Expand each into a clear case study using Problem → What broke → Fix → Result. The result must be evidence-based; if a result is not measured or a feature is still planned, say so plainly. Each card should include a browser mockup or project preview, a softly blurred background preview on hover, technology labels or icons, and verified GitHub and Live Demo links where available."
+      },
+      {
+        "heading": "Interactive engineering demonstration",
+        "body": "Selected project cards should include a Try to Break My System interaction. The visitor can trigger a controlled demo and see an animated log output that illustrates lock acquisition, heartbeat and execution. This should be a real bounded simulation or a working feature of the project, with clear states and useful feedback—not fabricated production telemetry. Include safe failure cases, repeatable behavior, and a reset or retry path so visitors can understand the system and test its boundaries."
+      },
+      {
+        "heading": "Main example: ToluTek Hub",
+        "body": "The featured example is TOLUTEK HUB — One API, Many Businesses. Its problem statement is that entrepreneurs in Ogbomoso often rely on separate, aging business websites that are difficult to maintain and can break independently. The proposed solution is a multi-tenant SaaS platform where each business can have an address such as businessname.tolutek.com.ng while using one shared API. Tenant data must be isolated using business_id and enforced authorization at the server and database boundaries. The case study should explain the tenant model, request flow, data isolation, operational trade-offs and failure modes. The intended stack is Flutter, Supabase, Vercel, Dart and JavaScript. Show a live dashboard preview only if the deployed experience is available and verified; otherwise label it as a prototype or planned preview."
+      },
+      {
+        "heading": "About and now building",
+        "body": "Add an About section that introduces my engineering interests and working approach without exaggerated claims. Add a Now Building section to show the current focus, including ToluTek Hub and other active work, with status labels that distinguish shipped, in-progress and exploratory projects. Keep the writing personal, direct and specific to the work."
+      },
+      {
+        "heading": "Technology stack",
+        "body": "Include a technology grid that reflects tools I actually use: HTML, CSS, JavaScript, Node.js, MongoDB, PHP, SQL, Flutter, Firebase and Supabase, alongside development tools such as VS Code, GitHub, Postman and Figma. Group technologies by practical role where that improves scanning. Do not imply expert-level mastery or production experience where the evidence does not support it."
+      },
+      {
+        "heading": "Footer and contact",
+        "body": "End with a clear Let's connect section and links to GitHub, LinkedIn, X and Email. Include the requested Buy me a coffee link only when the correct destination is known. Keep contact actions easy to find on mobile as well as desktop."
+      },
+      {
+        "heading": "Interaction, accessibility and performance",
+        "body": "Support smooth in-page scrolling, restrained hover transitions and subtle cursor feedback where it does not interfere with touch or keyboard use. Respect prefers-reduced-motion, provide visible keyboard focus, maintain readable contrast and use semantic landmarks and headings. Lazy-load non-critical previews, avoid large dependencies and keep the page usable when external widgets such as the contribution heatmap fail to load. On mobile, remove hover-only dependencies and ensure cards, links and demos remain comfortable to operate."
+      },
+      {
+        "heading": "Build and content rules",
+        "body": "The brief is a complete target specification, not a claim that every feature is already implemented. Before publishing, verify every project, year, stack, screenshot, repository URL and live demo. Use genuine visuals, never fabricated dashboards or metrics. Mark prototypes and planned features honestly. Keep the portfolio focused on the strongest work while making the broader project catalogue discoverable. The finished result should be clean, fast, responsive and recognizably mine."
+      }
+    ],
+    "takeaway": "The portfolio should tell a complete engineering story: identity, problem-solving, architecture, verified project outcomes and a clear way to connect."
+  },
+  {
     "slug": "designing-rest-apis-around-resources",
     "title": "Designing REST APIs around resources, not screens",
     "category": "BACKEND ENGINEERING",
